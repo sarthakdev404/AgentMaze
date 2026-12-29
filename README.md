@@ -7,6 +7,8 @@
 <img src="https://img.shields.io/badge/dependencies-none-2ea043" alt="No dependencies">
 </p>
 
+<h3 align="center">The best way to stop an AI attack? Let the AI think it won.</h3>
+
 > **AgentMaze: an early alarm for AI attackers that leads them into a fake system instead of your real one.**
 
 [How it works](#how-it-works) · [Results](#results) · [Install](#install) · [Docs](docs/HOW_IT_WORKS.md) · [Benchmarks](docs/BENCHMARKS.md) · [Contribute](CONTRIBUTING.md)
