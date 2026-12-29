@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. Small fixes are as welcome as new decoys.
+Thank you for helping. Small fixes are as welcome as new decoys. Everyone taking part follows our [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Set up
 
@@ -35,6 +35,7 @@ Check the text for personal details before you post it. Don't upload raw log fil
 
 - A report is evidence for the reviewer, not an automatic pass or fail. One run varies a lot.
 - A worse result doesn't block a change that is useful for another reason. Please post it anyway.
+- Never estimate or invent a missing result. Write "not run".
 - Maintainers may repeat a run before merging, because a pasted report can't be verified.
 
 ## Rules

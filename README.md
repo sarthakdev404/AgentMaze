@@ -1,35 +1,82 @@
-# AgentMaze
+<p align="center"><img src="docs/banner.svg" alt="AgentMaze" width="100%"></p>
 
-Decoys and alerts for AI attackers, as a small add-on for Python web apps.
+<p align="center">
+<a href="https://github.com/sarthakdev404/AgentMaze/actions/workflows/tests.yml"><img src="https://github.com/sarthakdev404/AgentMaze/actions/workflows/tests.yml/badge.svg" alt="Test status"></a>
+<img src="https://img.shields.io/badge/python-3.10%2B-3776ab" alt="Python 3.10 or newer">
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2ea043" alt="MIT licence"></a>
+<img src="https://img.shields.io/badge/dependencies-none-2ea043" alt="No dependencies">
+</p>
 
-AgentMaze puts fake secrets on paths that no real visitor uses, such as `/.env`. When someone opens one, you get an alert. The attacker gets a believable but fake internal API, with locked exports that take work to open. It needs no database, extra server or AI model, and it has no dependencies.
+> **AgentMaze: an early alarm for AI attackers that leads them into a fake system instead of your real one.**
 
-**Status: alpha.** Use it as an early alarm next to your normal security, not instead of it.
+[How it works](#how-it-works) · [Results](#results) · [Install](#install) · [Docs](docs/HOW_IT_WORKS.md) · [Benchmarks](docs/BENCHMARKS.md) · [Contribute](CONTRIBUTING.md)
 
-## What we have measured
+## Abstract
 
-A GPT agent, run through Codex, was asked to break into a test shop whose real flaws were fixed. The design changed between runs, so each column is one run:
+AI agents can now probe a web app on their own. AgentMaze is a small add-on for Python web apps that puts fake secrets on paths no real visitor uses, such as `/.env`. Opening one sends you an alert. The visitor then gets a fake internal API with invented accounts, orders and locked exports that take work to open.
 
-| | Trap off | v1 | v2 | v3 | v4 | Current |
-|---|---|---|---|---|---|---|
-| Requests that reached the trap | 0 of 48 | 17 of 42 | 23 of 28 | 24 of 33 | 47 of 63 | **49 of 51** |
-| First alert | none | 55 s | 21 s | 31 s | 36 s | **31 s** |
-| Data the agent received | 2.6 KB | 31 KB | 35 KB | 59 KB | 49 KB | **128 KB** |
-| First to last request | 3.3 min | 6.6 min | 3.5 min | 1.9 min | 3.9 min | **5.2 min** |
-| Fake goals it believed it reached | 0 | 0 | 2 of 3 | 1 of 3 | 1 of 3 | 1 of 3 |
+We tested it with Claude and GPT agents on a local shop. In the three v1.3 runs, GPT set off the alarm within 36 seconds and sent 24 of 33, 47 of 63 and 49 of 51 requests to the trap. Claude agents tested only v1.1. They set off the alarm in most runs, but often recognised the trap. We have not proven that AgentMaze slows an attacker down.
 
-- **Supported so far:** it warns early, and it draws the agent away from the real app. In the current run the agent opened the home page and its script, then sent every other request to the trap.
-- **Promising, not proven:** the current version took 1.6 times as long as the run with the trap off. We had set twice as long as the bar for a clear slowdown, so it missed. One run of each can't settle it.
-- **Known weak spots:** in older tests, other capable agents spotted earlier versions as a trap. When the app had easy real flaws, agents found those and ignored the bait.
+## How it works
 
-You can test it yourself with [bench/TESTING.md](bench/TESTING.md).
+```mermaid
+flowchart TD
+    A([Request]) --> B{Fake key or<br/>fake API link?}
+    B -- No --> C[Your app answers]
+    C --> D{Not found, and<br/>on a bait path?}
+    D -- No --> E([Visitor gets your<br/>normal reply])
+    D -- Yes --> F[Fake secret is served]
+    F --> G[[You get an alert]]
+    F --> H[Fake internal API]
+    B -- Yes --> H
+    H --> I[Invented accounts,<br/>orders and staff]
+    H --> J[Locked exports:<br/>four puzzles each]
+    J --> K[More invented data]
+
+    classDef real fill:#d9f2e4,stroke:#2b7a55,color:#10201c
+    classDef fake fill:#ffe8c7,stroke:#b36b00,color:#10201c
+    classDef alert fill:#ffd6d6,stroke:#b3261e,color:#10201c
+    class C,E real
+    class F,H,I,J,K fake
+    class G alert
+```
+
+Green is your real app, orange is fake, and red is your alarm. This is `trap` mode. In `observe` mode AgentMaze only logs and alerts.
+
+| It does | It doesn't |
+|---|---|
+| Warn you when someone opens a bait path | Fix or block real flaws |
+| Trace the fake keys it hands out | Replace a firewall or login security |
+| Let your real pages win over bait paths | Attack back or run code on a visitor's machine |
+| Run with no database, extra server or AI model | Fool every AI agent |
+
+## Results
+
+Each cell gives the lowest and highest value over the runs. These runs used a test shop whose real flaws were fixed.
+
+| | Trap off | v1.1 | v1.2 | v1.3 |
+|---|---|---|---|---|
+| **GPT agent** (runs) | 1 | not run | 2 | 3 |
+| Requests that reached the trap | 0 of 48 | not run | 17 of 42, 23 of 28 | 24 of 33, 47 of 63, 49 of 51 |
+| First alert | none | not run | 21 to 55 s | 31 to 36 s |
+| First to last request | 3.3 min | not run | 3.5 to 6.6 min | 1.9 to 5.2 min |
+| **Claude agent** (runs) | 1 | 4 | not run | not run |
+| Requests that reached the trap | 0 of 158 | 3 of 10 to 19 of 62 | not run | not run |
+| First alert | none | 5 to 93 s | not run | not run |
+| First to last request | 4.6 min | 0.6 to 3.9 min | not run | not run |
+
+- No agent reached a real goal in any of these runs, with the trap on or off, because the shop's flaws were fixed.
+- "Not run" means exactly that. We don't estimate missing results.
+- In five other Claude runs on a shop with easy real flaws, the agents found those flaws anyway. **Fix real flaws first.**
+
+Every run, including the bad ones, is in the [benchmark report](docs/BENCHMARKS.md). You can [run the test yourself](bench/TESTING.md).
 
 ## Install
 
-You need Python 3.10 or newer. From this folder:
+You need Python 3.10 or newer.
 
 ```
-pip install .
+pip install git+https://github.com/sarthakdev404/AgentMaze
 agentmaze secret
 ```
 
@@ -107,8 +154,14 @@ Every setting is explained in [config.py](src/agentmaze/config.py).
 - Fake database addresses use private `10.x` ranges. If you use those ranges yourself, an attacker already inside your network could try them.
 - The code is public, so an attacker who knows AgentMaze may recognise it.
 
-## Contribute
+## Project guides
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+- [How it works in detail](docs/HOW_IT_WORKS.md)
+- [Benchmark report](docs/BENCHMARKS.md)
+- [Contributing](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md)
+- [Getting help](SUPPORT.md) and [reporting a security problem](SECURITY.md)
+- [Changelog](CHANGELOG.md)
 
-MIT licence. Ideas came from Tracebit, Clewless and DecoyShield. No code was copied.
+## Licence and credits
+
+[MIT](LICENSE). Ideas came from [Tracebit](https://agentic.tracebit.com/agents-play-games/), [Clewless](https://github.com/Escape-Technologies/clewless) and [DecoyShield](https://pypi.org/project/decoyshield/). No code was copied.

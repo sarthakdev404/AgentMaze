@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="AgentMaze: an early alarm for AI attackers">
+<rect width="1200" height="320" rx="16" fill="#10201c"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="70" y="156" font-size="88" font-weight="700" fill="#f3f7f4">AgentMaze</text>
+<text x="74" y="212" font-size="30" fill="#a9c4b8">An early alarm for AI attackers,</text>
+<text x="74" y="252" font-size="30" fill="#a9c4b8">with a fake system to keep them busy.</text>
+</g>
+<path d="M890 40L997 40M1023 40L1130 40M1130 40L1130 280M1130 280L890 280M890 280L890 40M914 64L1106 64M1106 64L1106 147M1106 173L1106 256M1106 256L914 256M914 256L914 64M938 88L1082 88M1082 88L1082 232M1082 232L1023 232M997 232L938 232M938 232L938 88M962 112L1058 112M1058 112L1058 208M1058 208L962 208M962 208L962 173M962 147L962 112M986 136L997 136M1023 136L1034 136M1034 136L1034 184M1034 184L986 184M986 184L986 136" fill="none" stroke="#5fc79a" stroke-width="7" stroke-linecap="square"/>
+<circle cx="1010" cy="160" r="7" fill="#ffb454"/>
+</svg>
