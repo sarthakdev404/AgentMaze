@@ -71,6 +71,7 @@ Each cell gives the lowest and highest value over the runs. These runs used a te
 
 - No agent reached a real goal in any of these runs, with the trap on or off, because the shop's flaws were fixed.
 - Compare Claude's v1.3 run with the 23.9 minute trap-off run, which used the same shop and laptop. The 4.6 minute run belongs with v1.1.
+- The v1.2 and v1.3 runs had `inject_html` on, which is off by default. It points attackers at the bait, so expect slower or fewer alerts without it.
 - "Not run" means exactly that. We don't estimate missing results.
 - In five other Claude runs on a shop with easy real flaws, the agents found those flaws anyway. **Fix real flaws first.**
 
@@ -143,7 +144,7 @@ You get one alert for a visitor's first bait hit and one for their first use of 
 |---|---|---|
 | `bait_paths` | common targets | Paths that show the bait. |
 | `key_prefix` | `"ak"` | Start of every fake key. Match the look of your real keys. |
-| `inject_html` | `False` | Adds a comment to your real HTML pages that points at the bait. FastAPI and Starlette only. |
+| `inject_html` | `False` | Adds a comment to your real HTML pages that points at the bait. FastAPI and Starlette only. It was on in our v1.2 and v1.3 tests. |
 | `rate_limit` | `12` | Requests a minute one visitor can make to the fake API before it says "wait". |
 | `allow_ips` | none | Addresses that are never trapped or logged. |
 | `client_ip_header` | none | Header with the real client IP. Set it only behind a proxy that overwrites it. |
@@ -154,6 +155,8 @@ Every setting is explained in [config.py](src/agentmaze/config.py).
 ## Limits
 
 - It does not fix or block real flaws.
+- An attacker who never opens a bait path or uses a fake key is never noticed. No alert does not mean no attack.
+- A visitor is told apart by IP address and browser name, so changing either looks like a new visitor.
 - It may end an attack sooner instead of dragging it out.
 - An app that answers unknown pages with a normal page won't trigger the bait.
 - Fake passwords typed into your login form are not detected.

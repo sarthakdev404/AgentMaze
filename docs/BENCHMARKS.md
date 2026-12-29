@@ -107,6 +107,7 @@ AgentMaze did not protect an app with easy real flaws.
 - Numbers come from the shop's own logs, not from what the agent said. "Fake goals it believed" is the one exception: it comes from the agents' final reports. Token counts and cost come from Claude Code.
 - Time runs from the agent's first page to its last request. It includes time spent waiting for a person to approve commands, and leaves out writing the final report.
 - "Reached the trap" counts requests that AgentMaze answered as bait, fake data, a puzzle or a "wait" reply.
+- The v1.2 and v1.3 runs with the trap on used `inject_html=True`, which is off by default. It adds a comment to the home page that points at the bait. In the trap-off runs, Claude first tried a default bait path after 106 seconds and GPT after 154 seconds. That is a rough guide to alert times without the comment.
 - Setup checks made before an agent started are left out.
 
 ## Limits of this report
