@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentmaze"
+version = "0.1.0"
+description = "Decoys and alerts for AI attackers. Drop-in middleware for FastAPI, Flask and Django."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+keywords = ["security", "honeypot", "tarpit", "ai-agents", "deception", "middleware"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Framework :: FastAPI",
+  "Framework :: Flask",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "fastapi", "flask", "django", "httpx", "uvicorn", "build"]
+
+[project.urls]
+Repository = "https://github.com/sarthakdev404/agentmaze"
+Issues = "https://github.com/sarthakdev404/agentmaze/issues"
+
+[project.scripts]
+agentmaze = "agentmaze.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
