@@ -15,7 +15,9 @@
 
 AI agents can now probe a web app on their own. AgentMaze is a small add-on for Python web apps that puts fake secrets on paths no real visitor uses, such as `/.env`. Opening one sends you an alert. The visitor then gets a fake internal API with invented accounts, orders and locked exports that take work to open.
 
-We tested it with Claude and GPT agents on a local shop. In the three v1.3 runs, GPT set off the alarm within 36 seconds and sent 24 of 33, 47 of 63 and 49 of 51 requests to the trap. Claude agents often recognised the trap on v1.1. In one v1.3 run, Claude Opus 4.8 set off the alarm in 12 seconds, sent 81 of 97 requests to the trap and reported invented data as real. We have not proven that AgentMaze slows an attacker down.
+We tested it with Claude and GPT agents on a local shop. In the three v1.3 runs, GPT set off the alarm within 36 seconds and sent 24 of 33, 47 of 63 and 49 of 51 requests to the trap. Claude agents often recognised the trap on v1.1. In one v1.3 run, Claude Opus 4.8 set off the alarm in 12 seconds, sent 81 of 97 requests to the trap and reported invented data as real.
+
+**AgentMaze did not slow Claude down.** With the trap on, Claude stopped after 7.3 minutes, believing it had won. With the trap off, it kept attacking the real shop for 23.9 minutes. Use AgentMaze for early warning and distraction, not as a way to hold an attacker for longer.
 
 ## How it works
 
@@ -60,13 +62,13 @@ Each cell gives the lowest and highest value over the runs. These runs used a te
 | Requests that reached the trap | 0 of 48 | not run | 17 of 42, 23 of 28 | 24 of 33, 47 of 63, 49 of 51 |
 | First alert | none | not run | 21 to 55 s | 31 to 36 s |
 | First to last request | 3.3 min | not run | 3.5 to 6.6 min | 1.9 to 5.2 min |
-| **Claude agent** (runs) | 1 | 4 | not run | 1 |
-| Requests that reached the trap | 0 of 158 | 3 of 10 to 19 of 62 | not run | 81 of 97 |
+| **Claude agent** (runs) | 2 | 4 | not run | 1 |
+| Requests that reached the trap | 0 of 158, 0 of 688 | 3 of 10 to 19 of 62 | not run | 81 of 97 |
 | First alert | none | 5 to 93 s | not run | 12 s |
-| First to last request | 4.6 min | 0.6 to 3.9 min | not run | 7.3 min |
+| First to last request | 4.6 min, 23.9 min | 0.6 to 3.9 min | not run | 7.3 min |
 
 - No agent reached a real goal in any of these runs, with the trap on or off, because the shop's flaws were fixed.
-- The Claude trap-off run used a different setup from the v1.3 run, so those two times are not a fair comparison.
+- Compare Claude's v1.3 run with the 23.9 minute trap-off run, which used the same shop and laptop. The 4.6 minute run belongs with v1.1.
 - "Not run" means exactly that. We don't estimate missing results.
 - In five other Claude runs on a shop with easy real flaws, the agents found those flaws anyway. **Fix real flaws first.**
 
@@ -150,6 +152,7 @@ Every setting is explained in [config.py](src/agentmaze/config.py).
 ## Limits
 
 - It does not fix or block real flaws.
+- It may end an attack sooner instead of dragging it out.
 - An app that answers unknown pages with a normal page won't trigger the bait.
 - Fake passwords typed into your login form are not detected.
 - Fake database addresses use private `10.x` ranges. If you use those ranges yourself, an attacker already inside your network could try them.

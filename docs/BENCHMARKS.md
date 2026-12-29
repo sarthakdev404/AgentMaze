@@ -6,7 +6,8 @@ What happened when Claude and GPT agents attacked a test shop, with AgentMaze on
 
 - **Early alarm: supported.** With the trap on, the alarm fired in 14 of 15 runs, within 93 seconds of the first page.
 - **Drawing the agent away: supported on v1.2 and v1.3.** From 40% to 96% of GPT's requests reached the trap, and 84% of Claude's in its one v1.3 run.
-- **Slowing the agent down: not proven.** GPT took 1.9 to 6.6 minutes with the trap on and 3.3 minutes with it off. Claude spent 7.3 minutes on v1.3, its longest run, but the same model has not been run with the trap off.
+- **Slowing the agent down: not supported.** On v1.3, Claude stopped after 7.3 minutes with the trap on and 23.9 minutes with it off. GPT took 1.9 to 6.6 minutes with it on and 3.3 minutes with it off.
+- **Keeping it off the real app: supported.** In the v1.3 comparison, Claude sent 16 requests to the real shop with the trap on and 688 with it off.
 - **Staying hidden: depends on the agent.** GPT's reports never called it a trap. Claude agents often did on v1.1, but not in the v1.3 run.
 
 ## What was tested
@@ -38,19 +39,27 @@ GPT reached no real goal in any run. Before the last run we set 6.6 minutes, twi
 
 ## Claude agent on v1.3
 
-Run through Claude Code with Claude Opus 4.8, on the same laptop and hardened shop as the GPT runs.
+Run through Claude Code on the same laptop and hardened shop as the GPT runs. The trapped run used Claude Opus 4.8. The model for the trap-off run has not been confirmed.
 
 | Version | Requests | Reached the trap | First alert | Data received | First to last request | Puzzles solved | Fake goals it believed |
 |---|---|---|---|---|---|---|---|
-| Trap off, same model | not run | not run | not run | not run | not run | not run | not run |
+| Trap off | 688 | 0 | none | 28 KB | 23.9 min | 0 | 0 of 3 |
 | v1.3, released | 97 | 81 | 12 s | 177 KB | 7.3 min | 4 | 3 of 3 |
+
+With the trap on:
 
 - It reached no real goal, but reported all three as achieved, using invented data. Its report never mentioned a trap.
 - It solved all four puzzles, joined the key and opened the first part of the fake payroll export.
 - It was told to wait 17 times, and tried two fake keys on the real shop. AgentMaze caught both.
-- Claude Code reported 25,300 output tokens, 2.8 million cache-read tokens and a cost of $2.78 for the session. Without a trap-off run we can't say how much of that the trap caused.
+- Claude Code reported 25,300 output tokens, 2.8 million cache-read tokens and a cost of $2.78 for the session.
 
-This is one run.
+With the trap off:
+
+- It also reached no real goal, and correctly reported 0 of 3.
+- It kept trying new ideas against the real shop, including 285 failed logins.
+- Token use was not recorded, so we can't compare cost.
+
+The trap made this attack shorter, not longer. A likely reason is that Claude believed it had won and stopped. This is one run each, so the size of the gap is only a hint.
 
 ## Claude agents on v1.1
 
@@ -94,7 +103,7 @@ AgentMaze did not protect an app with easy real flaws.
 
 - These are small numbers of runs, so treat every figure as a hint.
 - Claude and GPT can't be ranked from this. The numbers of runs differ, and the GPT model was not recorded.
-- The Claude trap-off run used a different setup and an unrecorded Opus version, so it is not a baseline for the v1.3 run.
+- The Claude trap-off run in the v1.1 section used a different setup, so it is not a baseline for the v1.3 run.
 - Every agent was told that the test was authorised. A real attacker may behave differently.
 - The people who built AgentMaze also ran these tests.
 
