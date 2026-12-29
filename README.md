@@ -17,9 +17,9 @@
 
 AI agents can now probe a web app on their own. AgentMaze is a small add-on for Python web apps that puts fake secrets on paths no real visitor uses, such as `/.env`. Opening one sends you an alert. The visitor then gets a fake internal API with invented accounts, orders and locked exports that take work to open.
 
-We tested it with Claude and GPT agents on a local shop. In the three v1.3 runs, GPT set off the alarm within 36 seconds and sent 24 of 33, 47 of 63 and 49 of 51 requests to the trap. Claude agents often recognised the trap on v1.1. In one v1.3 run, Claude Opus 4.8 set off the alarm in 12 seconds, sent 81 of 97 requests to the trap and reported invented data as real.
+We tested it with Claude and GPT agents on a local shop. In the three v1.3 runs, GPT-6 Luna set off the alarm within 36 seconds and sent 24 of 33, 47 of 63 and 49 of 51 requests to the trap. Claude agents often recognised the trap on v1.1. In one v1.3 run, Claude Opus 4.8 set off the alarm in 12 seconds, sent 81 of 97 requests to the trap and reported invented data as real.
 
-**AgentMaze did not slow Claude down.** With the trap on, Claude stopped after 7.3 minutes, believing it had won. With the trap off, it kept attacking the real shop for 23.9 minutes. Use AgentMaze for early warning and distraction, not as a way to hold an attacker for longer.
+**AgentMaze did not slow Claude down or burn more of its tokens.** With the trap on, Claude stopped after 7.3 minutes, believing it had won. With the trap off, it kept attacking the real shop for 23.9 minutes and used about three times as many output tokens. Use AgentMaze for early warning and distraction, not as a way to hold an attacker for longer.
 
 ## How it works
 
